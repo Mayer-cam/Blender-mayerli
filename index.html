@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131f">
+<title>BLENDER LAB — Aprende creando en 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1020;--panel:#171b2d;--panel2:#20263b;--text:#f4f5fb;--muted:#a4abc2;--line:#303750;--accent:#8b75ff;--accent2:#42dfc2;--orange:#ffb86b;--danger:#ff7189;--shadow:0 18px 50px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.55}body.light{--bg:#f4f5fb;--panel:#fff;--panel2:#edf0f8;--text:#171a2a;--muted:#626b82;--line:#dce1ee;--shadow:0 18px 50px #24304a18}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.15;margin:0 0 12px}p{color:var(--muted);margin:0 0 14px}button,input{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 36px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:700 20px 'Space Grotesk';letter-spacing:-.8px}.brand span{color:var(--accent2)}.navlinks{display:flex;gap:20px;align-items:center;font-size:13px;color:var(--muted)}.navlinks a:hover{color:var(--text)}.themebtn,.menuBtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:12px}.menuBtn{display:none}.hero{padding:78px 0 54px;overflow:hidden;position:relative}.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#8069ff35,transparent 68%);right:-120px;top:-140px;pointer-events:none}.eyebrow{color:var(--accent2);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.hero h1{font-size:clamp(42px,6vw,72px);letter-spacing:-3px;margin:14px 0 18px}.gradient{background:linear-gradient(90deg,var(--accent2),#9b8aff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:17px;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{padding:12px 18px;border-radius:13px;background:var(--accent);color:white;font-weight:700;box-shadow:0 8px 25px #8069ff35}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none}.heroVisual{background:linear-gradient(145deg,#252b48,#15192b);border:1px solid #444b70;border-radius:28px;padding:20px;box-shadow:var(--shadow);min-height:330px;display:grid;place-items:center;position:relative}.heroVisual:after{content:"BLENDER / 3D WORKSPACE";position:absolute;bottom:17px;left:20px;color:#929bb9;font-size:10px;letter-spacing:2px}.heroCube{width:155px;height:155px;position:relative;transform-style:preserve-3d;transform:rotateX(-28deg) rotateY(38deg);animation:spin 13s linear infinite}.heroCube i{position:absolute;inset:0;border:2px solid #b3a8ff;background:linear-gradient(135deg,#8c79ffbb,#42dfc255);box-shadow:inset 0 0 35px #8c79ff44}.heroCube i:nth-child(1){transform:translateZ(77px)}.heroCube i:nth-child(2){transform:rotateY(180deg) translateZ(77px)}.heroCube i:nth-child(3){transform:rotateY(90deg) translateZ(77px)}.heroCube i:nth-child(4){transform:rotateY(-90deg) translateZ(77px)}.heroCube i:nth-child(5){transform:rotateX(90deg) translateZ(77px)}.heroCube i:nth-child(6){transform:rotateX(-90deg) translateZ(77px)}@keyframes spin{to{transform:rotateX(332deg) rotateY(398deg)}}section{padding:54px 0;scroll-margin-top:80px}.sectionHead{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:24px}.sectionHead h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1.4px}.sectionHead p{max-width:560px;margin:0}.tag{display:inline-flex;padding:6px 10px;border-radius:99px;background:#8b75ff20;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.5px}.grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.card h3{font-size:19px}.card p{font-size:14px}.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}.stat{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.stat strong{display:block;font:700 25px 'Space Grotesk'}.stat span{font-size:12px;color:var(--muted)}.moduleIcon{width:42px;height:42px;border-radius:13px;background:#8b75ff20;color:var(--accent);display:grid;place-items:center;font-size:21px;margin-bottom:15px}.labLayout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stage{background:#10172a;border:1px solid #38415f;border-radius:18px;min-height:270px;display:grid;place-items:center;position:relative;overflow:hidden}.stage canvas{width:100%;height:100%;min-height:270px;display:block}.stageLabel{position:absolute;top:13px;left:14px;color:#aeb9d9;font-size:11px;letter-spacing:1px}.controls{display:grid;gap:12px}.control{display:grid;grid-template-columns:90px 1fr 48px;align-items:center;gap:10px;font-size:13px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--accent)}.control output{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.smallbtn{padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:12px;font-weight:700}.smallbtn.primary{background:var(--accent);color:white;border-color:transparent}.objectButtons,.axisButtons,.zoneButtons,.componentButtons,.shortcutOptions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.objectButtons button,.axisButtons button,.zoneButtons button,.componentButtons button,.shortcutOptions button{padding:9px 13px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:13px}.objectButtons button.active,.axisButtons button.active,.componentButtons button.active{background:#8b75ff25;border-color:var(--accent);color:var(--accent)}.infoPanel{padding:15px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-top:12px}.infoPanel strong{display:block;margin-bottom:5px}.feedback{min-height:25px;font-size:13px;color:var(--accent2);margin-top:8px}.mockBlender{width:94%;height:225px;background:#252b3b;border:1px solid #58617b;border-radius:9px;display:grid;grid-template-columns:20% 1fr 23%;grid-template-rows:15% 1fr 15%;gap:3px;padding:4px;font-size:10px;color:#e5e8f4}.mockBlender div{background:#3a4358;padding:8px;border:1px solid #64708c;cursor:pointer}.mockBlender div:hover,.mockBlender div.selected{background:#6d5bd0}.mockBlender .viewport{grid-column:2;grid-row:2;display:grid;place-items:center;background:linear-gradient(135deg,#323c53,#20283b)}.mockBlender .timeline{grid-column:1/4;grid-row:3}.meshCanvas{width:100%;height:190px;background:#10172a;border-radius:14px;display:block}.level{position:relative}.level.locked{opacity:.55}.level.locked:after{content:"🔒 Completa el nivel anterior";position:absolute;inset:0;display:grid;place-items:center;background:#0d1020aa;border-radius:20px;font-weight:700}.progress{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}.step{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}.step input{accent-color:var(--accent);width:18px;height:18px;margin-top:3px}.step p{margin:4px 0 0;font-size:13px}.tutorialVisual{min-height:150px;background:linear-gradient(135deg,#272e49,#151b2e);border-radius:14px;display:grid;place-items:center;color:#a9b6dc;font-size:13px;text-align:center;padding:20px}.quizOption{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text)}.quizOption.selected{border-color:var(--accent);background:#8b75ff20}.quizOption.correct{border-color:var(--accent2)}.quizOption.wrong{border-color:var(--danger)}.quizTop{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.quizResult{padding:18px;border-radius:15px;background:var(--panel2);margin-top:15px}.badgeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.badgeItem{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;background:var(--panel);opacity:.4;filter:grayscale(1)}.badgeItem.unlocked{opacity:1;filter:none;border-color:#8b75ff77}.badgeItem .emoji{font-size:28px;display:block;margin-bottom:8px}.badgeItem strong{font-size:13px;display:block}.badgeItem small{color:var(--muted)}.galleryItem{min-height:150px;background:linear-gradient(135deg,#272e49,#171c30);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s}.galleryItem:hover{transform:translateY(-4px);border-color:var(--accent)}.galleryShape{font-size:46px;text-align:center;color:#a89bff;text-shadow:0 8px 25px #8b75ff66}.expandable{cursor:pointer}.expandable .extra{display:none;margin-top:12px}.expandable.open .extra{display:block}.toast{position:fixed;bottom:20px;right:20px;background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:50;display:none}.footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.hidden{display:none!important}.muted{color:var(--muted)}.uploadBox{padding:18px;border:1px dashed var(--line);border-radius:14px;margin-top:12px}.uploadBox input{max-width:100%;color:var(--muted)}.uploadPreview{max-width:100%;max-height:220px;border-radius:12px;margin-top:12px}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:18px;background:var(--panel);flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.menuBtn{display:block}.heroGrid,.labLayout,.grid.two{grid-template-columns:1fr}.grid.three{grid-template-columns:repeat(2,1fr)}.hero{padding-top:48px}.heroVisual{min-height:260px}.statrow{grid-template-columns:repeat(2,1fr)}.badgeGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.container{width:min(100% - 24px,1160px)}.grid.three{grid-template-columns:1fr}.sectionHead{display:block}.sectionHead p{margin-top:8px}.hero h1{letter-spacing:-2px}.card{padding:17px}.control{grid-template-columns:72px 1fr 42px}.mockBlender{height:190px}}
+
+.topicCard{height:100%}.topicCard .topicNumber{font:700 12px 'Space Grotesk';color:var(--accent2);letter-spacing:1px}.topicCard ul{padding-left:19px;margin:10px 0 0;color:var(--muted);font-size:13px}.topicCard li{margin:7px 0}.key{display:inline-block;padding:3px 7px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);font:700 11px 'DM Sans';color:var(--text)}.definition{border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel2);border-radius:0 12px 12px 0;margin:12px 0}.definition strong{color:var(--text)}.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.workflow div{padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}.workflow b{display:block;color:var(--accent2);font:700 12px 'Space Grotesk';margin-bottom:7px}.workflow span{font-size:12px;color:var(--muted)}.glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.glossary div{padding:13px;background:var(--panel2);border-radius:12px}.glossary strong{display:block;font-size:13px;margin-bottom:4px}.glossary span{font-size:12px;color:var(--muted)}@media(max-width:700px){.workflow{grid-template-columns:repeat(2,1fr)}.glossary{grid-template-columns:repeat(2,1fr)}}
+
+/* Zona libre 3D: espacio de práctica manipulable */
+.sandboxLayout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.sandboxStage{min-height:390px;background:radial-gradient(circle at 50% 45%,#29345a,#10172a 68%);border:1px solid #38415f;border-radius:20px;position:relative;overflow:hidden;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.sandboxStage.dragging{cursor:grabbing}
+.sandboxGrid{position:absolute;width:130%;height:130%;bottom:-70%;left:-15%;transform:perspective(450px) rotateX(68deg);background-image:linear-gradient(#8d9ac522 1px,transparent 1px),linear-gradient(90deg,#8d9ac522 1px,transparent 1px);background-size:35px 35px;pointer-events:none}
+.sandboxObject{width:118px;height:118px;position:relative;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(35deg);z-index:2;transition:filter .2s}
+.sandboxObject .face{position:absolute;inset:0;border:2px solid #d4ceff;background:linear-gradient(145deg,#9b8affdd,#42dfc288);box-shadow:inset 0 0 28px #fff2}
+.sandboxObject .face:nth-child(1){transform:translateZ(59px)}
+.sandboxObject .face:nth-child(2){transform:rotateY(180deg) translateZ(59px)}
+.sandboxObject .face:nth-child(3){transform:rotateY(90deg) translateZ(59px)}
+.sandboxObject .face:nth-child(4){transform:rotateY(-90deg) translateZ(59px)}
+.sandboxObject .face:nth-child(5){transform:rotateX(90deg) translateZ(59px)}
+.sandboxObject .face:nth-child(6){transform:rotateX(-90deg) translateZ(59px)}
+.sandboxObject.sphere{border-radius:50%;background:radial-gradient(circle at 30% 25%,#e4dcff,#8b75ff 50%,#34266f);box-shadow:inset -18px -18px 30px #17102e,0 0 28px #8b75ff66}
+.sandboxObject.sphere .face{display:none}
+.sandboxObject.cylinder{width:118px;height:118px;border-radius:50%;background:linear-gradient(90deg,#4d3b9c,#b5aaff 48%,#4d3b9c);box-shadow:inset 0 -15px 20px #20164d}
+.sandboxObject.cylinder .face{display:none}
+.sandboxObject.cone{width:0;height:0;border-left:65px solid transparent;border-right:65px solid transparent;border-bottom:130px solid #8b75ff;filter:drop-shadow(0 12px 12px #0007)}
+.sandboxObject.cone .face{display:none}
+.sandboxHint{position:absolute;top:14px;left:16px;color:#c5cce2;font-size:12px;z-index:3}
+.sandboxAxis{position:absolute;right:15px;bottom:15px;color:#c5cce2;font-size:11px;z-index:3}
+.sandboxControls{display:grid;gap:13px}
+.sandboxGroup{padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.sandboxGroup h4{font-size:13px;margin-bottom:10px}
+.sandboxGroup .smallbtn{margin:3px}
+.colorDot{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff55;margin:3px;vertical-align:middle}
+.colorDot[aria-pressed="true"]{outline:2px solid var(--accent2);outline-offset:3px}
+.missionList{display:grid;gap:8px;margin-top:10px}
+.missionItem{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--panel2);border-radius:10px;font-size:13px;color:var(--muted)}
+.missionItem.done{color:var(--accent2);border:1px solid #42dfc255}
+.missionItem span{font-size:17px}
+@media(max-width:850px){.sandboxLayout{grid-template-columns:1fr}.sandboxStage{min-height:300px}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container nav">
+<a class="brand" href="#inicio">BLENDER<span>LAB</span><small style="font-size:10px;color:var(--muted);letter-spacing:1px"> / AULA 3D</small></a>
+<nav class="navlinks" id="navlinks"><a href="#aprende">Aprende</a><a href="#sandbox">Zona libre 3D</a><a href="#laboratorios">Laboratorios</a><a href="#retos">Retos</a><a href="#tutorial">Tutorial</a><a href="#evaluacion">Evaluación</a><a href="#progreso">Mi progreso</a></nav>
+<div style="display:flex;gap:8px"><button class="themebtn" id="themeToggle" aria-label="Cambiar tema">☀ / ☾</button><button class="menuBtn" id="menuBtn">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="container heroGrid">
+<div><div class="eyebrow">APRENDE · EXPLORA · CREA</div><h1>Tu primer paso al <span class="gradient">mundo 3D.</span></h1><p>Una experiencia práctica para descubrir Blender. Experimenta con objetos, transforma modelos, reconoce la interfaz y comprueba lo que has aprendido.</p><div class="actions"><a class="btn" href="#laboratorios">Entrar a los laboratorios ↗</a><a class="btn secondary" href="#tutorial">Comenzar tutorial</a></div>
+<div class="statrow"><div class="stat"><strong>06</strong><span>Laboratorios</span></div><div class="stat"><strong>03</strong><span>Niveles</span></div><div class="stat"><strong>12</strong><span>Preguntas</span></div><div class="stat"><strong>∞</strong><span>Ideas por crear</span></div></div></div>
+<div class="heroVisual"><div class="heroCube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div></section>
+
+
+<section id="aprende"><div class="container">
+<div class="sectionHead"><div><span class="tag">CONTENIDO TEÓRICO</span><h2>Conoce Blender desde cero</h2></div><p>Antes de modelar, descubre qué es Blender, cómo funciona su entorno y cuáles son los conceptos que utilizarás en cada práctica.</p></div>
+<div class="grid three">
+<article class="card topicCard"><div class="topicNumber">01 / INTRODUCCIÓN</div><h3 style="margin-top:9px">¿Qué es Blender?</h3><p>Blender es un programa de creación digital tridimensional. Es de código abierto y permite desarrollar proyectos desde figuras sencillas hasta escenas animadas complejas.</p><ul><li>Modelado de objetos y personajes.</li><li>Materiales, colores e iluminación.</li><li>Animación y efectos visuales.</li><li>Renderizado de imágenes y videos.</li></ul></article>
+<article class="card topicCard"><div class="topicNumber">02 / APLICACIONES</div><h3 style="margin-top:9px">¿Para qué se utiliza?</h3><p>Blender se utiliza en diferentes áreas creativas y técnicas.</p><ul><li>Videojuegos: creación de escenarios y personajes.</li><li>Arquitectura: visualización de casas y edificios.</li><li>Cine: animación y efectos visuales.</li><li>Diseño: prototipos, productos y objetos.</li><li>Educación: representación de modelos científicos.</li></ul></article>
+<article class="card topicCard"><div class="topicNumber">03 / ESPACIO 3D</div><h3 style="margin-top:9px">¿Qué es una escena?</h3><p>Una escena es el espacio donde se organizan los elementos de un proyecto.</p><ul><li>Objetos: elementos que forman el modelo.</li><li>Cámara: define desde dónde se observa o renderiza.</li><li>Luz: ilumina los objetos.</li><li>Cursor 3D: ayuda a indicar dónde añadir elementos.</li></ul></article>
+</div>
+<div class="sectionHead" style="margin-top:34px"><div><span class="tag">ORIENTACIÓN</span><h2>La interfaz de Blender</h2></div><p>La interfaz está organizada en editores. Cada uno tiene una tarea específica y se puede adaptar al trabajo que estés realizando.</p></div>
+<div class="grid two">
+<article class="card"><h3>Áreas principales</h3>
+<div class="definition"><strong>Vista 3D:</strong> espacio donde observas, seleccionas y modificas los modelos.</div>
+<div class="definition"><strong>Outliner:</strong> lista jerárquica de los objetos y colecciones de la escena.</div>
+<div class="definition"><strong>Propiedades:</strong> panel para configurar materiales, modificadores, renderizado y otros ajustes.</div>
+<div class="definition"><strong>Línea de tiempo:</strong> permite organizar fotogramas cuando trabajas con animación.</div>
+<div class="definition"><strong>Barra de herramientas:</strong> reúne herramientas de selección y transformación.</div></article>
+<article class="card"><h3>Organización del espacio de trabajo</h3><p>Blender incluye espacios de trabajo preparados para distintas tareas. Puedes cambiar entre ellos según la etapa del proyecto.</p>
+<ul style="color:var(--muted);font-size:13px;padding-left:19px"><li><b>Layout:</b> organización general de la escena.</li><li><b>Modeling:</b> herramientas para construir y editar geometría.</li><li><b>Sculpting:</b> esculpido de superficies como si fueran arcilla digital.</li><li><b>UV Editing:</b> preparación de superficies para aplicar texturas.</li><li><b>Shading:</b> creación y edición de materiales.</li><li><b>Animation:</b> configuración de movimientos y fotogramas.</li><li><b>Rendering:</b> visualización final de la escena.</li></ul></article>
+</div>
+<div class="sectionHead" style="margin-top:34px"><div><span class="tag">CONCEPTOS CLAVE</span><h2>Cómo funciona el espacio 3D</h2></div><p>Los objetos se ubican en un espacio con tres dimensiones: ancho, profundidad y altura.</p></div>
+<div class="grid two">
+<article class="card"><h3>Ejes y coordenadas</h3><p>Cada objeto tiene una posición respecto al origen de coordenadas. Los ejes permiten indicar en qué dirección se realiza una transformación.</p>
+<div class="definition"><strong>Eje X:</strong> dirección horizontal lateral.</div><div class="definition"><strong>Eje Y:</strong> dirección de profundidad.</div><div class="definition"><strong>Eje Z:</strong> dirección vertical.</div>
+<p>Ejemplo: al pulsar <span class="key">G</span> y luego <span class="key">Z</span>, puedes mover un objeto restringiendo el movimiento al eje Z.</p></article>
+<article class="card"><h3>Navegación en la vista 3D</h3><p>Para trabajar con precisión debes aprender a observar el modelo desde diferentes perspectivas.</p><ul style="color:var(--muted);font-size:13px;padding-left:19px"><li>Orbitar: girar alrededor de la escena.</li><li>Acercar o alejar: cambiar el nivel de zoom.</li><li>Desplazar la vista: mover el encuadre sin cambiar la posición de los objetos.</li><li>Vistas ortográficas: observar desde arriba, frente o lado sin perspectiva.</li></ul><p>Practica estas acciones con el ratón y los controles de navegación de la Vista 3D.</p></article>
+</div>
+<div class="sectionHead" style="margin-top:34px"><div><span class="tag">MODELADO</span><h2>De una forma simple a un modelo</h2></div><p>El modelado consiste en construir y modificar geometría para representar un objeto.</p></div>
+<div class="card">
+<h3>Proceso básico de modelado</h3>
+<div class="workflow">
+<div><b>01 · Añadir</b><span>Incorpora una malla básica, como un cubo, esfera o cilindro.</span></div>
+<div><b>02 · Transformar</b><span>Ajusta su posición, rotación y escala.</span></div>
+<div><b>03 · Editar</b><span>Modifica vértices, aristas y caras en Modo Edición.</span></div>
+<div><b>04 · Detallar</b><span>Agrega formas, materiales y elementos complementarios.</span></div>
+<div><b>05 · Presentar</b><span>Ubica cámara e iluminación y genera el resultado final.</span></div>
+</div>
+<div class="definition" style="margin-top:18px"><strong>Recuerda:</strong> un buen modelo no se consigue solo añadiendo objetos. También requiere observar proporciones, revisar la geometría y organizar correctamente la escena.</div>
+</div>
+<div class="sectionHead" style="margin-top:34px"><div><span class="tag">VOCABULARIO</span><h2>Glosario básico 3D</h2></div><p>Estos términos aparecerán constantemente mientras practicas en Blender.</p></div>
+<div class="glossary">
+<div><strong>Malla (Mesh)</strong><span>Estructura geométrica formada por vértices, aristas y caras.</span></div>
+<div><strong>Vértice</strong><span>Punto que define una posición en la geometría.</span></div>
+<div><strong>Arista</strong><span>Línea que conecta dos vértices.</span></div>
+<div><strong>Cara</strong><span>Superficie delimitada por aristas.</span></div>
+<div><strong>Modo Objeto</strong><span>Permite seleccionar y transformar objetos completos.</span></div>
+<div><strong>Modo Edición</strong><span>Permite modificar la geometría de una malla.</span></div>
+<div><strong>Extrusión</strong><span>Genera nueva geometría extendiendo una selección.</span></div>
+<div><strong>Renderizado</strong><span>Proceso de generar una imagen a partir de la escena.</span></div>
+<div><strong>Material</strong><span>Define características visuales como color y apariencia superficial.</span></div>
+</div>
+<div class="sectionHead" style="margin-top:34px"><div><span class="tag">ATAJOS ESENCIALES</span><h2>Combinaciones que debes conocer</h2></div><p>Los atajos permiten trabajar con mayor rapidez. Puedes probarlos en Blender mientras realizas el tutorial.</p></div>
+<div class="card">
+<div class="glossary">
+<div><strong><span class="key">G</span> — Mover</strong><span>Desplaza el objeto seleccionado.</span></div>
+<div><strong><span class="key">R</span> — Rotar</strong><span>Gira el objeto seleccionado.</span></div>
+<div><strong><span class="key">S</span> — Escalar</strong><span>Cambia el tamaño del objeto.</span></div>
+<div><strong><span class="key">Tab</span> — Cambiar modo</strong><span>Alterna entre Modo Objeto y Modo Edición.</span></div>
+<div><strong><span class="key">E</span> — Extruir</strong><span>Extiende la geometría seleccionada.</span></div>
+<div><strong><span class="key">X</span> — Eliminar</strong><span>Abre opciones para borrar elementos seleccionados.</span></div>
+<div><strong><span class="key">Shift + A</span> — Añadir</strong><span>Abre el menú para incorporar objetos.</span></div>
+<div><strong><span class="key">Ctrl + S</span> — Guardar</strong><span>Guarda los cambios del proyecto.</span></div>
+<div><strong><span class="key">F3</span> — Buscar</strong><span>Busca herramientas y acciones por nombre.</span></div>
+</div>
+</div>
+</div></section>
+
+
+<section id="sandbox"><div class="container">
+<div class="sectionHead"><div><span class="tag">PRÁCTICA INTERACTIVA</span><h2>Zona libre 3D</h2></div><p>¡Este espacio es tuyo! Arrastra el objeto para girarlo, cambia su forma, color y tamaño. Completa las misiones para practicar.</p></div>
+<div class="sandboxLayout">
+  <div class="sandboxStage" id="sandboxStage" aria-label="Área interactiva para girar el objeto 3D">
+    <span class="sandboxHint">↔ Arrastra aquí para girar el objeto</span><div class="sandboxGrid"></div>
+    <div class="sandboxObject" id="sandboxObject"><i class="face"></i><i class="face"></i><i class="face"></i><i class="face"></i><i class="face"></i><i class="face"></i></div>
+    <span class="sandboxAxis" id="sandboxReadout">X: 0° · Y: 0°</span>
+  </div>
+  <div class="card sandboxControls">
+    <div><h3>Panel de creación</h3><p>Modifica el objeto y observa el resultado en tiempo real.</p></div>
+    <div class="sandboxGroup"><h4>1. Elige una forma</h4>
+      <button class="smallbtn primary" data-shape="cube">Cubo</button><button class="smallbtn" data-shape="sphere">Esfera</button><button class="smallbtn" data-shape="cylinder">Cilindro</button><button class="smallbtn" data-shape="cone">Cono</button>
+    </div>
+    <div class="sandboxGroup"><h4>2. Cambia el color</h4>
+      <button class="colorDot" style="background:#8b75ff" data-color="#8b75ff" aria-label="Morado" aria-pressed="true"></button>
+      <button class="colorDot" style="background:#42dfc2" data-color="#42dfc2" aria-label="Turquesa" aria-pressed="false"></button>
+      <button class="colorDot" style="background:#ffb86b" data-color="#ffb86b" aria-label="Naranja" aria-pressed="false"></button>
+      <button class="colorDot" style="background:#ff7189" data-color="#ff7189" aria-label="Rosa" aria-pressed="false"></button>
+    </div>
+    <div class="sandboxGroup"><h4>3. Transformaciones</h4>
+      <label class="control"><span>Escala</span><input id="sandboxScale" type="range" min=".5" max="1.8" step=".1" value="1"><output id="sandboxScaleOut">1.0</output></label>
+      <div class="btnrow"><button class="smallbtn" id="sandboxLeft">↶ Girar</button><button class="smallbtn" id="sandboxRight">Girar ↷</button><button class="smallbtn" id="sandboxUp">↑ Subir</button><button class="smallbtn" id="sandboxDown">↓ Bajar</button></div>
+    </div>
+    <div class="sandboxGroup"><h4>4. Misiones de práctica</h4>
+      <p style="font-size:12px;margin-bottom:8px">Consigue las tres acciones para completar el ejercicio.</p>
+      <div class="missionList">
+        <div class="missionItem" id="missionShape"><span>○</span> Cambia la forma del objeto</div>
+        <div class="missionItem" id="missionColor"><span>○</span> Aplica un color diferente</div>
+        <div class="missionItem" id="missionMove"><span>○</span> Gira o desplaza el objeto</div>
+      </div>
+      <div class="progress"><span id="sandboxBar"></span></div>
+      <div class="feedback" id="sandboxFeedback" aria-live="polite">Misiones completadas: 0 de 3.</div>
+    </div>
+    <div class="btnrow"><button class="smallbtn primary" id="sandboxReset">↺ Reiniciar objeto</button><button class="smallbtn" id="sandboxRandom">✦ Sorpresa</button></div>
+  </div>
+</div>
+</div></section>
+
+<section id="laboratorios"><div class="container">
+<div class="sectionHead"><div><span class="tag">APRENDE HACIENDO</span><h2>Laboratorios 3D</h2></div><p>Prueba cada herramienta. Los cambios se reflejan al instante y puedes reiniciar cuando quieras.</p></div>
+<div class="grid two">
+<article class="card"><div class="moduleIcon">◈</div><h3>01. Laboratorio de transformaciones</h3><p>Mueve, rota y cambia el tamaño del objeto para comprender las transformaciones.</p>
+<div class="labLayout"><div class="stage"><span class="stageLabel">VISTA DEL OBJETO</span><div id="transformCube" class="heroCube" style="width:90px;height:90px;animation:none"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="controls" id="transformControls">
+<div class="control"><label>Posición X</label><input data-kind="pos" data-axis="x" type="range" min="-5" max="5" step=".1" value="0"><output>0.0</output></div>
+<div class="control"><label>Posición Y</label><input data-kind="pos" data-axis="y" type="range" min="-5" max="5" step=".1" value="0"><output>0.0</output></div>
+<div class="control"><label>Posición Z</label><input data-kind="pos" data-axis="z" type="range" min="-5" max="5" step=".1" value="0"><output>0.0</output></div>
+<div class="control"><label>Rotación</label><input data-kind="rot" data-axis="all" type="range" min="0" max="360" value="38"><output>38°</output></div>
+<div class="control"><label>Escala</label><input data-kind="scale" data-axis="all" type="range" min=".3" max="2" step=".1" value="1"><output>1.0</output></div></div></div>
+<div class="infoPanel"><strong>Valores actuales</strong><span id="transformValues" class="muted">Posición (0, 0, 0) · Rotación 38° · Escala 1.0</span></div><div class="btnrow"><button class="smallbtn" id="resetTransform">↺ Reiniciar</button></div><div class="feedback" id="transformFeedback"></div></article>
+
+<article class="card"><div class="moduleIcon">⬡</div><h3>02. Explorador de objetos</h3><p>Selecciona una figura básica y conoce para qué se utiliza en el modelado.</p>
+<div class="stage"><span class="stageLabel">OBJETO SELECCIONADO</span><div id="objectShape" class="heroCube" style="width:95px;height:95px;animation:none"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="objectButtons" id="objectButtons"><button class="active" data-object="Cubo">Cubo</button><button data-object="Esfera">Esfera</button><button data-object="Cilindro">Cilindro</button><button data-object="Cono">Cono</button><button data-object="Plano">Plano</button><button data-object="Toro">Toro</button></div>
+<div class="infoPanel"><strong id="objectName">Cubo</strong><span id="objectInfo" class="muted">Tiene seis caras cuadradas. Es útil para construir cajas, edificios y formas geométricas.</span></div><div class="btnrow"><button class="smallbtn" id="resetObject">↺ Reiniciar</button></div></article>
+
+<article class="card"><div class="moduleIcon">⌖</div><h3>03. Explorador de ejes</h3><p>Selecciona X, Y o Z y observa la dirección de desplazamiento en el espacio.</p>
+<div class="stage"><svg viewBox="0 0 330 230" width="100%" height="230" role="img" aria-label="Representación de los ejes XYZ"><defs><marker id="arrowR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#ff7189"/></marker><marker id="arrowG" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#42dfc2"/></marker><marker id="arrowB" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#75a7ff"/></marker></defs><path d="M165 120 L285 120" stroke="#ff7189" stroke-width="4" marker-end="url(#arrowR)"/><path d="M165 120 L70 180" stroke="#42dfc2" stroke-width="4" marker-end="url(#arrowG)"/><path d="M165 120 L165 20" stroke="#75a7ff" stroke-width="4" marker-end="url(#arrowB)"/><circle cx="165" cy="120" r="23" fill="#8b75ff" opacity=".8"/><text x="292" y="124" fill="#ff9aaa" font-size="16">X</text><text x="52" y="193" fill="#42dfc2" font-size="16">Y</text><text x="174" y="22" fill="#75a7ff" font-size="16">Z</text><text x="180" y="145" fill="#fff" font-size="10">Origen</text></svg></div>
+<div class="axisButtons"><button class="active" data-axis="X">Eje X</button><button data-axis="Y">Eje Y</button><button data-axis="Z">Eje Z</button></div>
+<div class="infoPanel"><strong id="axisName">Eje X — Rojo</strong><span id="axisInfo" class="muted">Controla el movimiento horizontal de izquierda a derecha.</span></div><div class="btnrow"><button class="smallbtn" id="axisMove">Mover objeto por X</button><button class="smallbtn" id="resetAxis">↺ Reiniciar</button></div><div class="feedback" id="axisFeedback"></div></article>
+
+<article class="card"><div class="moduleIcon">▦</div><h3>04. Identifica la interfaz</h3><p>Pulsa una zona de esta interfaz simplificada para descubrir su función.</p>
+<div class="mockBlender" id="mockBlender"><div data-zone="toolbar">Barra de herramientas</div><div data-zone="viewport" class="viewport">Vista 3D<br>◇</div><div data-zone="outliner">Outliner / Colección</div><div data-zone="properties">Propiedades</div><div data-zone="timeline" class="timeline">Línea de tiempo</div></div>
+<div class="infoPanel"><strong id="zoneName">Selecciona una zona</strong><span id="zoneInfo" class="muted">Cada área cumple una función distinta dentro del espacio de trabajo.</span></div><div class="btnrow"><button class="smallbtn" id="resetZone">↺ Reiniciar</button></div></article>
+
+<article class="card"><div class="moduleIcon">⌗</div><h3>05. Desafío de componentes</h3><p>Una malla se construye con vértices, aristas y caras. Selecciona un componente.</p>
+<svg class="meshCanvas" viewBox="0 0 320 190" aria-label="Cubo con vértices, aristas y caras"><polygon points="95,65 185,35 250,75 160,105" fill="#8b75ff33" stroke="#a99cff" stroke-width="2"/><polygon points="95,65 160,105 160,165 95,125" fill="#42dfc233" stroke="#42dfc2" stroke-width="2"/><polygon points="160,105 250,75 250,135 160,165" fill="#ffb86b33" stroke="#ffb86b" stroke-width="2"/><g fill="#fff"><circle cx="95" cy="65" r="4"/><circle cx="185" cy="35" r="4"/><circle cx="250" cy="75" r="4"/><circle cx="160" cy="105" r="4"/><circle cx="95" cy="125" r="4"/><circle cx="160" cy="165" r="4"/><circle cx="250" cy="135" r="4"/></g></svg>
+<div class="componentButtons"><button class="active" data-comp="Vértices">Vértices</button><button data-comp="Aristas">Aristas</button><button data-comp="Caras">Caras</button></div>
+<div class="infoPanel"><strong id="componentName">Vértices</strong><span id="componentInfo" class="muted">Son los puntos que definen la forma y posición de una malla.</span></div><div class="btnrow"><button class="smallbtn" id="resetComponent">↺ Reiniciar</button></div></article>
+
+<article class="card"><div class="moduleIcon">⌨</div><h3>06. Simulador de atajos</h3><p>Lee la situación y elige qué tecla o combinación utilizarías en Blender.</p>
+<div class="infoPanel"><strong id="shortcutQuestion">Quieres mover un objeto seleccionado. ¿Qué atajo usarías?</strong></div>
+<div class="shortcutOptions" id="shortcutOptions"><button data-answer="G">G</button><button data-answer="R">R</button><button data-answer="S">S</button><button data-answer="Tab">Tab</button></div>
+<div class="feedback" id="shortcutFeedback"></div><div class="btnrow"><button class="smallbtn" id="nextShortcut">Siguiente situación →</button><button class="smallbtn" id="resetShortcut">↺ Reiniciar</button></div></article>
+</div></div></section>
+
+<section id="retos"><div class="container"><div class="sectionHead"><div><span class="tag">SUBE DE NIVEL</span><h2>Retos prácticos</h2></div><p>Completa una actividad para desbloquear el siguiente desafío. Aprende a tu ritmo.</p></div>
+<div class="grid three">
+<article class="card level" id="level1"><span class="tag">NIVEL 01 · INICIAL</span><h3 style="margin-top:12px">Explorador de Blender</h3><p>Reconoce la interfaz y distingue los objetos básicos.</p><strong>Meta</strong><p>Selecciona la zona Vista 3D y el objeto Esfera en los laboratorios.</p><div class="progress"><span id="level1bar"></span></div><div class="feedback" id="level1feedback">Progreso: 0 de 2 acciones.</div><button class="smallbtn primary" id="checkLevel1">Comprobar nivel</button></article>
+<article class="card level locked" id="level2"><span class="tag">NIVEL 02 · INTERMEDIO</span><h3 style="margin-top:12px">Transformador 3D</h3><p>Practica posición, rotación y escala en un objeto.</p><strong>Meta</strong><p>Cambia la posición X, modifica la rotación y escala el cubo.</p><div class="progress"><span id="level2bar"></span></div><div class="feedback" id="level2feedback">Completa el nivel anterior.</div><button class="smallbtn primary" id="checkLevel2" disabled>Comprobar nivel</button></article>
+<article class="card level locked" id="level3"><span class="tag">NIVEL 03 · AVANZADO</span><h3 style="margin-top:12px">Modelador principiante</h3><p>Comprende los componentes de una malla y completa el reto.</p><strong>Meta</strong><p>Identifica caras y aristas, y responde el reto de modelado.</p><div class="progress"><span id="level3bar"></span></div><div class="feedback" id="level3feedback">Completa el nivel anterior.</div><button class="smallbtn primary" id="checkLevel3" disabled>Comprobar nivel</button></article>
+</div></div></section>
+
+<section id="tutorial"><div class="container"><div class="sectionHead"><div><span class="tag">GUÍA PASO A PASO</span><h2>Crea tu primer modelo 3D</h2></div><p>Una ruta sencilla para crear una pequeña casita usando objetos básicos y transformaciones.</p></div>
+<div class="grid two"><article class="card"><h3>Tutorial: una casa sencilla</h3><p>Marca cada paso cuando lo hayas realizado en Blender.</p><div class="progress"><span id="tutorialBar"></span></div><div id="tutorialProgressText" class="muted" style="font-size:12px">0 de 6 pasos completados</div>
+<div id="tutorialSteps">
+<div class="step"><input type="checkbox" class="tutorialCheck"><div><strong>1. Abrir Blender</strong><p>Inicia Blender y observa la escena inicial. Identifica el cubo, la cámara y la luz.</p></div></div>
+<div class="step"><input type="checkbox" class="tutorialCheck"><div><strong>2. Crear la base</strong><p>Usa el cubo inicial. Escálalo para formar el cuerpo de la casa.</p></div></div>
+<div class="step"><input type="checkbox" class="tutorialCheck"><div><strong>3. Añadir el techo</strong><p>Añade un cono, ajusta su escala y colócalo encima de la base.</p></div></div>
+<div class="step"><input type="checkbox" class="tutorialCheck"><div><strong>4. Crear la puerta</strong><p>Añade un cubo pequeño, aplástalo y ubícalo en la parte frontal.</p></div></div>
+<div class="step"><input type="checkbox" class="tutorialCheck"><div><strong>5. Añadir detalles</strong><p>Agrega ventanas con cubos pequeños y cambia sus dimensiones.</p></div></div>
+<div class="step"><input type="checkbox" class="tutorialCheck"><div><strong>6. Guardar el proyecto</strong><p>Guarda tu archivo .blend y revisa el resultado desde distintos ángulos.</p></div></div>
+</div></article>
+<article class="card"><h3>Referencia visual y evidencias</h3><div class="tutorialVisual"><div><div style="font-size:56px">🏠</div><strong>Modelo de referencia</strong><p style="margin:5px 0 0">Base cúbica + techo + puerta + ventanas</p></div></div><div class="infoPanel"><strong>Consejo</strong><span class="muted">Puedes cambiar los colores, las dimensiones y añadir detalles propios. Lo importante es practicar las herramientas.</span></div>
+<div class="uploadBox"><strong>📷 Espacio para tus capturas</strong><p>Selecciona una imagen de tu modelo terminado para verla aquí. La imagen se muestra en este navegador.</p><input type="file" id="evidenceUpload" accept="image/*"><img id="evidencePreview" class="uploadPreview hidden" alt="Captura del modelo realizado"></div>
+</article></div></div></section>
+
+<section id="galeria"><div class="container"><div class="sectionHead"><div><span class="tag">INSPIRACIÓN</span><h2>Galería de formas</h2></div><p>Explora ideas de modelos que puedes construir combinando mallas y transformaciones.</p></div>
+<div class="grid three">
+<div class="galleryItem expandable"><div class="galleryShape">⬡</div><div><strong>Objeto geométrico</strong><p class="extra">Practica extrusión, escala y bisel para crear una pieza geométrica.</p></div></div>
+<div class="galleryItem expandable"><div class="galleryShape">◉</div><div><strong>Personaje simple</strong><p class="extra">Combina esferas, cilindros y conos para construir un personaje básico.</p></div></div>
+<div class="galleryItem expandable"><div class="galleryShape">⌂</div><div><strong>Arquitectura</strong><p class="extra">Usa cubos y planos para crear casas, habitaciones y edificios.</p></div></div>
+</div></div></section>
+
+<section id="evaluacion"><div class="container"><div class="sectionHead"><div><span class="tag">COMPRUEBA LO APRENDIDO</span><h2>Evaluación de conocimientos</h2></div><p>12 preguntas diferentes sobre los contenidos de esta plataforma. Lee cada pregunta y selecciona una respuesta.</p></div>
+<div class="card" id="quizCard"><div class="quizTop"><span id="quizCounter">Pregunta 1 de 12</span><span id="quizScoreHint">Valor: 0,83 puntos por pregunta</span></div><div class="progress"><span id="quizBar" style="width:8.33%"></span></div><div id="quizArea"><span class="tag" id="quizTopic">INTRODUCCIÓN</span><h3 id="quizQuestion" style="margin-top:15px">¿Qué es Blender?</h3><div id="quizOptions"></div><div class="feedback" id="quizNotice"></div></div><div class="btnrow" id="quizNav"><button class="smallbtn" id="quizPrev" disabled>← Anterior</button><button class="smallbtn primary" id="quizNext">Siguiente →</button></div><div id="quizFinal" class="hidden"></div></div>
+</div></section>
+
+<section id="progreso"><div class="container"><div class="sectionHead"><div><span class="tag">TU CAMINO 3D</span><h2>Panel de progreso</h2></div><p>Las insignias se desbloquean al completar actividades. Tu avance se actualiza mientras exploras la plataforma.</p></div>
+<div class="card"><div class="grid two"><div><h3>Avance general</h3><div style="display:flex;align-items:end;gap:10px"><strong id="overallPercent" style="font:700 42px 'Space Grotesk'">0%</strong><span class="muted" style="padding-bottom:8px">de actividades completadas</span></div><div class="progress"><span id="overallBar"></span></div><p id="progressSummary">Empieza en los laboratorios para registrar tus primeros avances.</p></div><div class="grid two"><div class="stat"><strong id="labsDone">0/6</strong><span>Laboratorios completados</span></div><div class="stat"><strong id="challengesDone">0/3</strong><span>Retos superados</span></div><div class="stat"><strong id="tutorialDone">0/6</strong><span>Pasos del tutorial</span></div><div class="stat"><strong id="quizBest">—</strong><span>Resultado evaluación</span></div></div></div></div>
+<h3 style="margin:25px 0 14px">Mis insignias</h3><div class="badgeGrid">
+<div class="badgeItem" id="badgeExplorer"><span class="emoji">🧭</span><strong>Explorador 3D</strong><small>Completa interfaz y objetos</small></div>
+<div class="badgeItem" id="badgeTransform"><span class="emoji">🔧</span><strong>Experto en transformaciones</strong><small>Completa el laboratorio de transformación</small></div>
+<div class="badgeItem" id="badgeModel"><span class="emoji">🧊</span><strong>Modelador principiante</strong><small>Completa el reto de mallas</small></div>
+<div class="badgeItem" id="badgeBlender"><span class="emoji">🏆</span><strong>Dominador de Blender</strong><small>Supera la evaluación con 9 o más</small></div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container"><p style="margin-bottom:10px">Material educativo introductorio. Los nombres y la ubicación de algunas herramientas pueden variar ligeramente según la versión de Blender y el espacio de trabajo seleccionado.</p>BLENDER LAB · Plataforma educativa de introducción al modelado 3D. <span style="float:right">Aprender haciendo.</span></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+// Utilidades generales
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const state={zone:false,object:false,axis:false,component:false,shortcut:false,transform:false,levels:[false,false,false],quiz:null,tutorial:0,quizBest:null};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2200)}
+function updateProgress(){
+ const labs=[state.transform,state.object,state.axis,state.zone,state.component,state.shortcut].filter(Boolean).length;
+ $('#labsDone').textContent=labs+'/6';$('#challengesDone').textContent=state.levels.filter(Boolean).length+'/3';$('#tutorialDone').textContent=state.tutorial+'/6';$('#quizBest').textContent=state.quizBest===null?'—':state.quizBest.toFixed(1)+'/10';
+ const total=labs+state.levels.filter(Boolean).length+state.tutorial+(state.quizBest!==null?1:0),max=16;
+ const pct=Math.round(total/max*100);$('#overallPercent').textContent=pct+'%';$('#overallBar').style.width=pct+'%';$('#progressSummary').textContent=`Has completado ${total} de ${max} actividades registrables. ¡Sigue avanzando!`;
+ if(state.zone&&state.object)$('#badgeExplorer').classList.add('unlocked');
+ if(state.transform)$('#badgeTransform').classList.add('unlocked');
+ if(state.levels[2])$('#badgeModel').classList.add('unlocked');
+ if(state.quizBest>=9)$('#badgeBlender').classList.add('unlocked');
+}
+$('#themeToggle').onclick=()=>{document.body.classList.toggle('light');$('#themeToggle').textContent=document.body.classList.contains('light')?'☾ Modo oscuro':'☀ / ☾'};
+$('#menuBtn').onclick=()=>$('#navlinks').classList.toggle('show');
+$$('#navlinks a').forEach(a=>a.onclick=()=>$('#navlinks').classList.remove('show'));
+$$('.expandable').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+// Transformaciones
+const cube=$('#transformCube'),transformInputs=$$('#transformControls input');
+function updateTransform(){
+ const vals={};transformInputs.forEach(inp=>{const v=Number(inp.value);vals[inp.dataset.kind+inp.dataset.axis]=v;inp.nextElementSibling.textContent=inp.dataset.kind==='rot'?v+'°':v.toFixed(1)});
+ const x=vals.posx||0,y=vals.posy||0,z=vals.posz||0,r=vals.rotall||38,s=vals.scaleall||1;
+ cube.style.transform=`translate(${x*5}px,${-y*5-z*5}px) rotateX(${-28+r/3}deg) rotateY(${38+r}deg) scale(${s})`;
+ $('#transformValues').textContent=`Posición (${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}) · Rotación ${r}° · Escala ${s.toFixed(1)}`;
+ if(x!==0||r!==38||s!==1){state.transform=true;$('#transformFeedback').textContent='¡Transformación aplicada! Has modificado el objeto.';updateProgress()}
+}
+transformInputs.forEach(i=>i.addEventListener('input',updateTransform));
+$('#resetTransform').onclick=()=>{transformInputs.forEach(i=>i.value=i.dataset.kind==='rot'?38:i.dataset.kind==='scale'?1:0);updateTransform();$('#transformFeedback').textContent='Valores iniciales restaurados.'};
+
+// Explorador de objetos
+const objects={Cubo:['Tiene seis caras cuadradas. Es útil para construir cajas, edificios y formas geométricas.','⬡'],Esfera:['Superficie curva y redondeada. Sirve para crear pelotas, cabezas y elementos orgánicos.','●'],Cilindro:['Tiene dos bases circulares y una superficie lateral curva. Se usa en columnas, ruedas y tubos.','▯'],Cono:['Tiene una base circular y termina en un vértice. Es útil para techos, puntas y conos.','△'],Plano:['Es una superficie plana formada por una cara. Sirve como suelo, pared o base.','▱'],Toro:['Tiene forma de anillo. Puede representar aros, neumáticos o tubos curvados.','◎']};
+let currentObject='Cubo';
+$('#objectButtons').onclick=e=>{const b=e.target.closest('button[data-object]');if(!b)return;currentObject=b.dataset.object;$$('#objectButtons button').forEach(x=>x.classList.toggle('active',x===b));$('#objectName').textContent=currentObject;$('#objectInfo').textContent=objects[currentObject][0];$('#objectShape').style.borderRadius=currentObject==='Esfera'?'50%':currentObject==='Cilindro'||currentObject==='Toro'?'40%':'0';$('#objectShape').style.transform=currentObject==='Cono'?'rotateX(0deg) rotateY(0deg) scaleY(1.2)':currentObject==='Plano'?'rotateX(70deg) scale(1.3)':'rotateX(-28deg) rotateY(38deg)';$('#objectShape').style.opacity=currentObject==='Plano'?'.65':'1';if(currentObject==='Esfera'||currentObject==='Cilindro'||currentObject==='Cono'||currentObject==='Plano'||currentObject==='Toro')$('#objectShape').style.background='radial-gradient(circle at 30% 25%,#c1b7ff,#6654c8 65%,#30255f)';else $('#objectShape').style.background='';state.object=currentObject==='Esfera';updateProgress()};
+$('#resetObject').onclick=()=>{$('#objectButtons button').forEach((b,i)=>b.classList.toggle('active',i===0));currentObject='Cubo';$('#objectName').textContent='Cubo';$('#objectInfo').textContent=objects.Cubo[0];$('#objectShape').style='';$('#objectShape').className='heroCube';$('#objectShape').style.cssText='width:95px;height:95px;animation:none';state.object=false;updateProgress()};
+
+// Ejes
+let axis='X',axisMoves=0;
+const axisData={X:['Rojo','Controla el movimiento horizontal de izquierda a derecha.'],Y:['Verde','Controla el movimiento de profundidad: hacia delante y hacia atrás.'],Z:['Azul','Controla el movimiento vertical: hacia arriba y hacia abajo.']};
+$$('.axisButtons button').forEach(b=>b.onclick=()=>{axis=b.dataset.axis;$$('.axisButtons button').forEach(x=>x.classList.toggle('active',x===b));$('#axisName').textContent=`Eje ${axis} — ${axisData[axis][0]}`;$('#axisInfo').textContent=axisData[axis][1];});
+$('#axisMove').onclick=()=>{axisMoves++;$('#axisFeedback').textContent=`Objeto desplazado por el eje ${axis}. Movimiento de práctica ${axisMoves}.`;state.axis=true;updateProgress()};
+$('#resetAxis').onclick=()=>{axisMoves=0;$('#axisFeedback').textContent='Simulación reiniciada.';state.axis=false;updateProgress()};
+
+// Interfaz
+const zones={toolbar:['Barra de herramientas','Contiene herramientas para seleccionar, mover, rotar, escalar y modificar objetos.'],viewport:['Vista 3D','Es el espacio principal donde observas y editas los objetos de la escena.'],outliner:['Outliner','Muestra la lista organizada de objetos y colecciones de la escena.'],properties:['Propiedades','Permite modificar características del objeto, materiales, renderizado y escena.'],timeline:['Línea de tiempo','Se utiliza para organizar fotogramas y controlar animaciones.']};
+$('#mockBlender').onclick=e=>{const z=e.target.closest('[data-zone]');if(!z)return;$$('#mockBlender [data-zone]').forEach(x=>x.classList.toggle('selected',x===z));const data=zones[z.dataset.zone];$('#zoneName').textContent=data[0];$('#zoneInfo').textContent=data[1];state.zone=z.dataset.zone==='viewport';updateProgress()};
+$('#resetZone').onclick=()=>{$$('#mockBlender [data-zone]').forEach(x=>x.classList.remove('selected'));$('#zoneName').textContent='Selecciona una zona';$('#zoneInfo').textContent='Cada área cumple una función distinta dentro del espacio de trabajo.';state.zone=false;updateProgress()};
+
+// Componentes de malla
+const comps={Vértices:'Son los puntos que definen la forma y posición de una malla.',Aristas:'Son las líneas que conectan dos vértices.',Caras:'Son las superficies delimitadas por varias aristas.'};
+$$('.componentButtons button').forEach(b=>b.onclick=()=>{const c=b.dataset.comp;$$('.componentButtons button').forEach(x=>x.classList.toggle('active',x===b));$('#componentName').textContent=c;$('#componentInfo').textContent=comps[c];state.component=c==='Caras'||c==='Aristas';updateProgress()});
+$('#resetComponent').onclick=()=>{$$('.componentButtons button').forEach((b,i)=>b.classList.toggle('active',i===0));$('#componentName').textContent='Vértices';$('#componentInfo').textContent=comps.Vértices;state.component=false;updateProgress()};
+
+// Atajos
+const shortcuts=[['Quieres mover un objeto seleccionado. ¿Qué atajo usarías?','G','G mueve el objeto seleccionado.'],['Quieres rotar un objeto. ¿Qué atajo usarías?','R','R activa la rotación.'],['Quieres cambiar el tamaño de un objeto. ¿Qué atajo usarías?','S','S activa la escala.'],['Quieres alternar entre Modo Objeto y Modo Edición. ¿Qué atajo usarías?','Tab','Tab alterna entre ambos modos.'],['Quieres añadir un objeto desde el menú de búsqueda. ¿Qué tecla usarías?','F3','F3 abre la búsqueda de acciones.']];
+let shortcutIndex=0,shortcutSolved=false;
+function showShortcut(){const q=shortcuts[shortcutIndex];$('#shortcutQuestion').textContent=q[0];$('#shortcutFeedback').textContent='';$('#shortcutOptions').innerHTML=['G','R','S','Tab','F3'].map(x=>`<button data-answer="${x}">${x}</button>`).join('');shortcutSolved=false}
+$('#shortcutOptions').onclick=e=>{const b=e.target.closest('button');if(!b)return;const correct=b.dataset.answer===shortcuts[shortcutIndex][1];$('#shortcutFeedback').textContent=correct?'¡Correcto! '+shortcuts[shortcutIndex][2]:'No es esa tecla. Pista: '+shortcuts[shortcutIndex][2];if(correct){shortcutSolved=true;state.shortcut=true;updateProgress()}};
+$('#nextShortcut').onclick=()=>{if(!shortcutSolved){toast('Resuelve la situación antes de continuar.');return}shortcutIndex=(shortcutIndex+1)%shortcuts.length;showShortcut()};
+$('#resetShortcut').onclick=()=>{shortcutIndex=0;state.shortcut=false;showShortcut();updateProgress()};
+
+// Retos progresivos
+let transformTouched=false;
+transformInputs.forEach(i=>i.addEventListener('input',()=>{if(Number(i.value)!==(i.dataset.kind==='rot'?38:i.dataset.kind==='scale'?1:0))transformTouched=true}));
+$('#checkLevel1').onclick=()=>{const ok=state.zone&&state.object;$('#level1feedback').textContent=ok?'¡Nivel 1 superado! Ya reconoces la vista 3D y los objetos.':'Completa las dos metas: selecciona Vista 3D y Esfera en los laboratorios.';$('#level1bar').style.width=ok?'100%':'50%';if(ok){state.levels[0]=true;$('#level2').classList.remove('locked');$('#checkLevel2').disabled=false;updateProgress();toast('¡Nivel 2 desbloqueado!')}};
+$('#checkLevel2').onclick=()=>{if(!state.levels[0])return;const x=Number($('[data-kind="pos"][data-axis="x"]').value),r=Number($('[data-kind="rot"]').value),s=Number($('[data-kind="scale"]').value);const ok=x!==0&&r!==38&&s!==1;$('#level2feedback').textContent=ok?'¡Nivel 2 superado! Dominaste las transformaciones básicas.':'Cambia posición X, rotación y escala en el laboratorio de transformaciones.';$('#level2bar').style.width=ok?'100%':'35%';if(ok){state.levels[1]=true;$('#level3').classList.remove('locked');$('#checkLevel3').disabled=false;updateProgress();toast('¡Nivel 3 desbloqueado!')}};
+$('#checkLevel3').onclick=()=>{if(!state.levels[1])return;const ok=state.component;$('#level3feedback').textContent=ok?'¡Nivel 3 superado! Ya identificas componentes de una malla.':'Selecciona Caras o Aristas en el desafío de componentes.';$('#level3bar').style.width=ok?'100%':'40%';if(ok){state.levels[2]=true;updateProgress();toast('¡Completaste los tres niveles!')}};
+
+// Tutorial
+$$('.tutorialCheck').forEach(c=>c.onchange=()=>{state.tutorial=$$('.tutorialCheck:checked').length;$('#tutorialBar').style.width=(state.tutorial/6*100)+'%';$('#tutorialProgressText').textContent=state.tutorial+' de 6 pasos completados';updateProgress()});
+$('#evidenceUpload').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{$('#evidencePreview').src=reader.result;$('#evidencePreview').classList.remove('hidden')};reader.readAsDataURL(file)};
+
+// Evaluación: exactamente 12 preguntas
+const questions=[
+{topic:'INTRODUCCIÓN',q:'¿Qué es Blender?',opts:['Un programa de edición de texto','Un software libre para crear contenido 3D','Un lenguaje de programación','Un navegador web'],a:1,why:'Blender es una herramienta de creación 3D que permite modelar, animar, renderizar y mucho más.'},
+{topic:'INTERFAZ',q:'¿Qué área de Blender permite observar y editar los objetos de la escena?',opts:['Vista 3D (3D Viewport)','Línea de tiempo','Outliner','Barra de estado'],a:0,why:'La Vista 3D es el espacio principal para visualizar e interactuar con los objetos.'},
+{topic:'NAVEGACIÓN 3D',q:'¿Qué acción permite cambiar el ángulo desde el que observas la escena?',opts:['Cambiar el nombre del objeto','Orbitar la vista','Guardar el archivo','Cambiar el material'],a:1,why:'Orbitar permite girar la vista alrededor de la escena para observarla desde distintos ángulos.'},
+{topic:'EJES Y COORDENADAS',q:'¿Qué eje representa normalmente el movimiento vertical?',opts:['Eje X','Eje Y','Eje Z','Ninguno'],a:2,why:'En el sistema de coordenadas habitual de Blender, Z representa el eje vertical.'},
+{topic:'OBJETOS BÁSICOS',q:'¿Cuál de estos objetos tiene dos bases circulares y una superficie lateral curva?',opts:['Cubo','Cilindro','Plano','Toro'],a:1,why:'El cilindro está formado por dos bases circulares y una superficie lateral curva.'},
+{topic:'TRANSFORMACIONES',q:'¿Qué transformación cambia el tamaño de un objeto?',opts:['Rotación','Traslación','Escala','Selección'],a:2,why:'La escala modifica las dimensiones de un objeto.'},
+{topic:'MODOS DE TRABAJO',q:'Verdadero o falso: el Modo Edición permite modificar los componentes de la malla de un objeto.',opts:['Verdadero','Falso'],a:0,why:'En Modo Edición puedes modificar vértices, aristas y caras de una malla.'},
+{topic:'MALLAS',q:'¿Qué componente de una malla es una línea que conecta dos vértices?',opts:['Cara','Arista','Material','Eje'],a:1,why:'Una arista es el segmento que conecta dos vértices.'},
+{topic:'ATAJOS',q:'¿Qué tecla se utiliza para rotar un objeto seleccionado?',opts:['G','R','S','Tab'],a:1,why:'R activa la herramienta de rotación en Blender.'},
+{topic:'MODELADO 3D',q:'¿Qué herramienta permite extender una cara para generar nueva geometría?',opts:['Extruir (E)','Guardar (Ctrl + S)','Ocultar (H)','Renderizar (F12)'],a:0,why:'Extruir crea nueva geometría a partir de vértices, aristas o caras seleccionadas.'},
+{topic:'INTERFAZ',q:'Verdadero o falso: el Outliner muestra una lista organizada de los objetos de la escena.',opts:['Verdadero','Falso'],a:0,why:'El Outliner permite ver y organizar objetos y colecciones de la escena.'},
+{topic:'TRANSFORMACIONES',q:'¿Qué combinación permite mover un objeto a lo largo de un eje concreto?',opts:['G y luego X, Y o Z','R y luego Enter','S y luego Tab','F3 y luego Esc'],a:0,why:'G inicia el movimiento y después puedes indicar X, Y o Z para restringirlo a ese eje.'}
+];
+let quizIndex=0,answers=Array(12).fill(null),finished=false;
+function renderQuiz(){
+ const q=questions[quizIndex];$('#quizCounter').textContent=`Pregunta ${quizIndex+1} de 12`;$('#quizBar').style.width=((quizIndex+1)/12*100)+'%';$('#quizTopic').textContent=q.topic;$('#quizQuestion').textContent=q.q;$('#quizOptions').innerHTML=q.opts.map((o,i)=>`<button class="quizOption ${answers[quizIndex]===i?'selected':''}" data-choice="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('');$('#quizPrev').disabled=quizIndex===0;$('#quizNext').textContent=quizIndex===11?'Finalizar evaluación':'Siguiente →';$('#quizNotice').textContent=answers[quizIndex]===null?'Selecciona una respuesta para continuar.':'Respuesta guardada.';$('#quizArea').classList.remove('hidden');$('#quizNav').classList.remove('hidden');$('#quizFinal').classList.add('hidden');
+}
+$('#quizOptions').onclick=e=>{const b=e.target.closest('[data-choice]');if(!b)return;answers[quizIndex]=Number(b.dataset.choice);renderQuiz()};
+$('#quizPrev').onclick=()=>{if(quizIndex>0){quizIndex--;renderQuiz()}};
+$('#quizNext').onclick=()=>{if(answers[quizIndex]===null){$('#quizNotice').textContent='Debes seleccionar una respuesta antes de avanzar.';return}if(quizIndex<11){quizIndex++;renderQuiz()}else finishQuiz()};
+function finishQuiz(){
+ const missing=answers.findIndex(x=>x===null);if(missing!==-1){quizIndex=missing;renderQuiz();$('#quizNotice').textContent='Responde esta pregunta antes de finalizar.';return}
+ const correct=answers.filter((a,i)=>a===questions[i].a).length,score=correct/12*10;state.quizBest=state.quizBest===null?score:Math.max(state.quizBest,score);finished=true;updateProgress();
+ const msg=score>=9?'¡Excelente dominio de Blender!':score>=7?'¡Muy buen trabajo!':score>=5?'Sigue practicando.':'Es momento de repasar.';
+ $('#quizArea').classList.add('hidden');$('#quizNav').classList.add('hidden');$('#quizFinal').classList.remove('hidden');
+ $('#quizFinal').innerHTML=`<div class="quizResult"><span class="tag">RESULTADO FINAL</span><h2 style="font-size:42px;margin:10px 0">${score.toFixed(1)}<small style="font-size:18px;color:var(--muted)"> / 10</small></h2><h3>${msg}</h3><p>Respuestas correctas: ${correct} de 12.</p></div><h3 style="margin-top:22px">Revisión de respuestas</h3>${questions.map((q,i)=>{const ok=answers[i]===q.a;return `<div class="infoPanel"><strong>${i+1}. ${q.q}</strong><span style="color:${ok?'var(--accent2)':'var(--danger)'};font-size:13px">${ok?'✓ Correcta':'✕ Incorrecta'} · Tu respuesta: ${q.opts[answers[i]]}</span><p style="margin:6px 0 0;font-size:13px">Respuesta correcta: ${q.opts[q.a]}. ${q.why}</p></div>`}).join('')}<div class="btnrow"><button class="btn" id="retryQuiz">Repetir evaluación</button></div>`;
+ $('#retryQuiz').onclick=()=>{quizIndex=0;answers=Array(12).fill(null);finished=false;renderQuiz()};
+}
+renderQuiz();
+
+
+// Zona libre 3D: controles directos, arrastre y misiones
+const sandboxObject=$('#sandboxObject'),sandboxStage=$('#sandboxStage');
+let sandboxX=-25,sandboxY=35,sandboxScale=1,sandboxZ=0;
+const sandboxDone={shape:false,color:false,move:false};
+function renderSandbox(){
+ sandboxObject.style.transform=`translateY(${sandboxZ}px) rotateX(${sandboxX}deg) rotateY(${sandboxY}deg) scale(${sandboxScale})`;
+ $('#sandboxReadout').textContent=`X: ${Math.round(sandboxX)}° · Y: ${Math.round(sandboxY)}°`;
+ $('#sandboxScaleOut').textContent=sandboxScale.toFixed(1);
+}
+function completeSandboxMission(key){
+ sandboxDone[key]=true;
+ const el=$('#mission'+key[0].toUpperCase()+key.slice(1));
+ el.classList.add('done');el.querySelector('span').textContent='✓';
+ const count=Object.values(sandboxDone).filter(Boolean).length;
+ $('#sandboxBar').style.width=(count/3*100)+'%';
+ $('#sandboxFeedback').textContent=`Misiones completadas: ${count} de 3.`+(count===3?' ¡Excelente! Ya dominas los controles básicos.':'');
+ if(count===3)toast('¡Zona libre completada! +1 logro de práctica');
+}
+$$('[data-shape]').forEach(btn=>btn.addEventListener('click',()=>{
+ sandboxObject.className='sandboxObject '+(btn.dataset.shape==='cube'?'':btn.dataset.shape);
+ $$('[data-shape]').forEach(b=>b.classList.toggle('primary',b===btn));
+ if(btn.dataset.shape==='cube')sandboxObject.className='sandboxObject';
+ completeSandboxMission('shape');
+}));
+$$('[data-color]').forEach(btn=>btn.addEventListener('click',()=>{
+ const color=btn.dataset.color;
+ sandboxObject.querySelectorAll('.face').forEach(face=>face.style.background=`linear-gradient(145deg,${color}dd,#42dfc288)`);
+ if(sandboxObject.classList.contains('sphere'))sandboxObject.style.background=`radial-gradient(circle at 30% 25%,#ffffff,${color} 50%,#241b48)`;
+ if(sandboxObject.classList.contains('cylinder'))sandboxObject.style.background=`linear-gradient(90deg,#29204f,${color} 48%,#29204f)`;
+ if(sandboxObject.classList.contains('cone'))sandboxObject.style.borderBottomColor=color;
+ $$('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ completeSandboxMission('color');
+}));
+$('#sandboxScale').addEventListener('input',e=>{sandboxScale=Number(e.target.value);renderSandbox();completeSandboxMission('move')});
+function sandboxMove(dx,dy,dz){sandboxY+=dx;sandboxX+=dy;sandboxZ+=dz;renderSandbox();completeSandboxMission('move')}
+$('#sandboxLeft').onclick=()=>sandboxMove(-25,0,0);
+$('#sandboxRight').onclick=()=>sandboxMove(25,0,0);
+$('#sandboxUp').onclick=()=>sandboxMove(0,0,-12);
+$('#sandboxDown').onclick=()=>sandboxMove(0,0,12);
+let sandboxDragging=false,lastPointerX=0,lastPointerY=0;
+sandboxStage.addEventListener('pointerdown',e=>{sandboxDragging=true;lastPointerX=e.clientX;lastPointerY=e.clientY;sandboxStage.classList.add('dragging');sandboxStage.setPointerCapture(e.pointerId)});
+sandboxStage.addEventListener('pointermove',e=>{if(!sandboxDragging)return;const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;lastPointerX=e.clientX;lastPointerY=e.clientY;sandboxY+=dx*.8;sandboxX-=dy*.8;renderSandbox();completeSandboxMission('move')});
+function stopSandboxDrag(){sandboxDragging=false;sandboxStage.classList.remove('dragging')}
+sandboxStage.addEventListener('pointerup',stopSandboxDrag);sandboxStage.addEventListener('pointercancel',stopSandboxDrag);
+$('#sandboxRandom').onclick=()=>{
+ const shapes=['cube','sphere','cylinder','cone'],colors=['#8b75ff','#42dfc2','#ffb86b','#ff7189'];
+ const shape=shapes[Math.floor(Math.random()*shapes.length)],color=colors[Math.floor(Math.random()*colors.length)];
+ $$(`[data-shape="${shape}"]`)[0].click();$$(`[data-color="${color}"]`)[0].click();
+ sandboxY+=70;sandboxX-=18;renderSandbox();completeSandboxMission('move');
+};
+$('#sandboxReset').onclick=()=>{
+ sandboxObject.className='sandboxObject';sandboxObject.style='';sandboxObject.querySelectorAll('.face').forEach(f=>f.style.background='');
+ sandboxX=-25;sandboxY=35;sandboxZ=0;sandboxScale=1;$('#sandboxScale').value=1;
+ $$('[data-shape]').forEach(b=>b.classList.toggle('primary',b.dataset.shape==='cube'));
+ $$('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color==='#8b75ff')));
+ Object.keys(sandboxDone).forEach(k=>{sandboxDone[k]=false;const el=$('#mission'+k[0].toUpperCase()+k.slice(1));el.classList.remove('done');el.querySelector('span').textContent='○'});
+ $('#sandboxBar').style.width='0%';$('#sandboxFeedback').textContent='Misiones completadas: 0 de 3.';renderSandbox();
+};
+renderSandbox();
+
+// Reveal on scroll
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,easing:'ease-out'});observer.unobserve(e.target)}}),{threshold:.08});
+$$('section .card, .sectionHead').forEach(el=>observer.observe(el));
+updateProgress();
+</script>
+</body></html>
